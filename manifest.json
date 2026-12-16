@@ -1,8 +1,18 @@
+
 {
   "name": "치이카와 크리스마스 가계부",
   "short_name": "치이카와 가계부",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#fffaf1",
-  "theme_color": "#b92838"
+  "theme_color": "#b92838",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
