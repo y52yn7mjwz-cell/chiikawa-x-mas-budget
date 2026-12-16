@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b92838">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="치이카와 가계부">
+<link rel="manifest" href="manifest.json">
+<title>치이카와 크리스마스 가계부</title>
+<style>
+:root{--red:#b92838;--green:#276b50;--gold:#c99b43;--cream:#fffaf1;--ink:#473b35;--muted:#8e8179;--line:#f0e4d8}
+*{box-sizing:border-box}body{margin:0;background:#f6eee6;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:520px;margin:auto;min-height:100vh;background:var(--cream);position:relative;overflow:hidden;padding-bottom:30px;box-shadow:0 0 35px #5c372010}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}.flake{position:absolute;top:-18px;color:white;text-shadow:0 1px 3px #9aa7b8,0 0 7px white;font-size:12px;animation:fall linear infinite;opacity:.88}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.hero{height:228px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:white;background:linear-gradient(180deg,#173d30aa,#9a2639bb),url("https://r2.chiikawa-wallpaper.com/wallpaper/mobile/20260916/a02c397dff4083083d189f3a895b2191.jpg") center 43%/cover}
+.hero:after{content:"";position:absolute;inset:0;background:#fff;opacity:.18;mix-blend-mode:soft-light;pointer-events:none}.hero>*{position:relative;z-index:1}.heroTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto}.brand{font-size:11px;letter-spacing:1px;font-weight:900;background:#ffffff30;border:1px solid #ffffff70;border-radius:20px;padding:7px 11px}.heroBtns{display:flex;gap:6px}.glassBtn{background:#ffffff30;color:white;border:1px solid #ffffff80;border-radius:20px;padding:7px 10px;font-size:11px}.monthbar{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:8px}.monthbar button{background:#ffffff30;color:white;border:1px solid #ffffff80;border-radius:50%;width:30px;height:30px;font-size:18px}.month{font-weight:900;font-size:24px;text-shadow:0 2px 5px #522}.heroBottom{display:flex;align-items:end;justify-content:space-between}.heroSub{font-size:11px}.addtop{background:#fff;color:var(--red);font-weight:900;border-radius:20px;padding:10px 14px}
+.content{padding:15px}.summary{background:white;border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:0 5px 16px #6c39200c}.sumhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sumhead b{font-size:14px}.sumhead span{font-size:11px;color:var(--muted)}.bigmoney{font-size:28px;font-weight:900;color:var(--red);letter-spacing:-1px}.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.sumcell{background:#fff8f3;border-radius:12px;padding:10px}.sumcell small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.sumcell strong{font-size:14px}.sumcell.green{background:#eff7f0}.sumcell.green strong{color:var(--green)}
+.tabs{display:flex;background:#f3e8df;border-radius:14px;padding:4px;margin:16px 0 13px}.tabs button{flex:1;padding:11px 5px;border-radius:11px;background:transparent;color:#89776d;font-weight:900}.tabs button.active{background:white;color:var(--red);box-shadow:0 2px 7px #56301a12}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:17px 2px 10px}.sectionhead b{font-size:15px}.sectionhead small{color:var(--muted);font-size:10px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cat{border:1px solid var(--line);background:white;border-radius:15px;overflow:hidden;text-align:left;padding:0;color:var(--ink);box-shadow:0 3px 9px #5b39200a;position:relative}.cat.selected{outline:2px solid var(--red);border-color:transparent}.cover{height:92px;position:relative;background:#f4e8df;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,#271b1980,transparent)}.coverTitle{position:absolute;bottom:7px;left:9px;color:white;font-weight:900;font-size:13px;text-shadow:0 1px 3px #222;z-index:1}.photoBtn{position:absolute;right:6px;top:6px;z-index:3;background:#fffdf0e8;color:#76513b;border-radius:20px;padding:5px 7px;font-size:9px;font-weight:800}.catbody{padding:9px 10px 10px}.catmoney{font-size:17px;font-weight:900}.catmeta{font-size:10px;color:var(--muted);margin-top:2px}.bar{height:5px;background:#f1e9e2;border-radius:5px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#e65b65,var(--gold));border-radius:5px}.catlast{font-size:10px;color:#9a8d83;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.listbox{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.listrow{display:flex;gap:10px;align-items:center;padding:12px;border-bottom:1px solid #f5eee8}.listrow:last-child{border-bottom:0}.dot{width:36px;height:36px;display:grid;place-items:center;background:#fff2e9;border-radius:12px;font-size:18px;flex:none}.rowinfo{flex:1;min-width:0}.rowinfo b{font-size:13px;display:block}.rowinfo small{font-size:10px;color:var(--muted)}.rowmoney{text-align:right;font-size:13px;font-weight:900}.rowmoney small{display:block;color:var(--green);font-size:10px}.rowactions button{background:#f8f2ed;border-radius:8px;padding:6px;color:#8a7668;font-size:11px}
+.savinghero{background:linear-gradient(120deg,#eaf4e9,#fff8e9);border:1px solid #dce9d9;border-radius:17px;padding:17px;margin-bottom:12px}.savinghero small{color:var(--green)}.savinghero strong{display:block;color:var(--green);font-size:27px;margin-top:4px}.savinghero p{margin:4px 0 0;font-size:11px;color:#718a76}
+.searchline{display:flex;gap:8px;margin:12px 0}.searchline input{min-width:0;flex:1;border:1px solid var(--line);background:white;border-radius:12px;padding:11px 13px;outline:none}.searchline button{background:#f1e8df;border-radius:12px;padding:0 13px;color:#76655a}.empty{text-align:center;padding:24px 10px;color:var(--muted);font-size:12px}.footer{text-align:center;color:#b2a39a;font-size:10px;padding:22px 12px 5px}
+.modalback{display:none;position:fixed;inset:0;background:#24171170;z-index:20;align-items:flex-end;justify-content:center}.modalback.show{display:flex}.modal{width:min(520px,100%);background:#fffaf5;border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modalhead b{font-size:17px}.close{background:#f2e8df;border-radius:50%;width:30px;height:30px}.field{margin:11px 0}.field label{display:block;font-size:11px;color:#88786e;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;outline:none}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.savebtn{width:100%;background:var(--red);color:white;border-radius:13px;padding:14px;font-weight:900;margin-top:8px}.deletebtn{background:#f8e9e8;color:#b33a40;border-radius:11px;padding:10px;width:100%;margin-top:8px}
+.photoNote{font-size:11px;line-height:1.55;color:#8b796e;background:#f8efe7;padding:11px;border-radius:12px;margin-bottom:12px}
+@media(min-width:560px){body{padding:18px 0}.app{border-radius:28px;min-height:calc(100vh - 36px)}.modalback{align-items:center}.modal{border-radius:22px;padding-bottom:22px}}
+</style></head>
+<body><div class="app">
+<div class="snow" id="snow"></div>
+<header class="hero" id="hero">
+ <div class="heroTop"><span class="brand">CHIIKAWA · HOLIDAY BUDGET</span><div class="heroBtns"><button class="glassBtn" id="heroPhoto">배경 사진 바꾸기</button></div></div>
+ <div class="monthbar"><button id="prev">‹</button><div class="month" id="monthLabel">2026.12</div><button id="next">›</button></div>
+ <div class="heroBottom"><div><div style="font-size:19px;font-weight:900">반짝반짝 크리스마스 ✨</div><div class="heroSub">작은 지출도 소중하게 기록해요!</div></div><button class="addtop" id="addBtn">＋ 기록</button></div>
+</header>
+<main class="content">
+<section class="summary"><div class="sumhead"><b id="summaryTitle">이번 달 지출</b><span id="countLabel">0건 기록</span></div><div class="bigmoney" id="mainTotal">₩0</div>
+<div class="sumgrid"><div class="sumcell"><small>최대 지출 카테고리</small><strong id="topCategory">-</strong></div><div class="sumcell"><small>실부담금</small><strong id="netTotal">₩0</strong></div><div class="sumcell green"><small>오늘도 아꼈다! 할인·적립</small><strong id="savedTotal">₩0</strong></div><div class="sumcell"><small>이번 달 평균 지출</small><strong id="averageTotal">₩0</strong></div></div></section>
+<nav class="tabs"><button class="active" data-page="expense">💸 지출 기록</button><button data-page="saving">🎁 절약 기록</button></nav>
+<section id="expensePage"><div class="sectionhead"><b>카테고리별 지출</b><small>사진 바꾸기로 원하는 이미지 등록 가능</small></div><div class="cats" id="categories"></div>
+<div class="sectionhead"><b id="listTitle">전체 지출 내역</b><small id="listCount"></small></div><div class="searchline"><input id="search" placeholder="내역 검색하기"><button id="clearFilter">전체 보기</button></div><div class="listbox" id="expenseList"></div></section>
+<section id="savingPage" hidden><div class="savinghero"><small>🎀 이번 달 아낀 금액</small><strong id="savingTotal">₩0</strong><p>카드 할인 · 쿠폰 · 포인트 적립을 기록해 보세요.</p></div><div class="sectionhead"><b>절약 내역</b><small id="savingCount"></small></div><div class="listbox" id="savingList"></div></section>
+</main><div class="footer">Made with ♡ · 치이카와 크리스마스 가계부</div></div>
+<div class="modalback" id="modalBack"><div class="modal"><div class="modalhead"><b id="modalTitle">지출 기록 추가</b><button class="close" id="closeModal">✕</button></div><form id="entryForm">
+<div class="field"><label>내용</label><input id="fTitle" required maxlength="50" placeholder="예: 점심 식사"></div>
+<div class="two"><div class="field"><label>금액 (원)</label><input id="fAmount" type="number" min="0" required placeholder="10000"></div><div class="field"><label>날짜</label><input id="fDate" type="date" required></div></div>
+<div class="two"><div class="field"><label>카테고리</label><select id="fCategory"></select></div><div class="field"><label>종류</label><select id="fKind"><option value="expense">지출</option><option value="saving">절약(할인·적립)</option></select></div></div>
+<div class="field"><label>메모 (선택)</label><input id="fMemo" maxlength="80" placeholder="간단한 메모"></div><button class="savebtn" type="submit">저장하기</button><button class="deletebtn" type="button" id="deleteEntry" hidden>이 기록 삭제</button></form></div></div>
+<input id="photoInput" type="file" accept="image/*" hidden>
+<script>
+const CATS=[
+ ['식비','🍜','https://i0.wp.com/news.qoo-app.com/wp-content/uploads/2024/12/GfEgYDYbwAA0kzp.jpg?resize=900%2C471&ssl=1'],
+ ['카페','☕','https://cdn.suruga-ya.jp/database/pics_light/game/892300752.jpg'],
+ ['쇼핑','🛍️','https://www.chiikawa.app/wp-content/uploads/2024/08/christmas-2021-chi.jpeg'],
+ ['교통','🚇','https://pbs.twimg.com/media/G0244NwbAAAUqJY.jpg'],
+ ['통신','📱','https://stat.ameba.jp/user_images/20251212/01/amesoralemon/bc/63/j/o0720086715729150600.jpg'],
+ ['보험','🧾','https://img-cdn.theqoo.net/uLFxMj.jpg'],
+ ['구독','🎧','https://home.ikebukuro.kokosil.net/wp-content/uploads/2023/11/main4.jpg'],
+ ['저축','🐷','https://i.ebayimg.com/images/g/4ZkAAOSwMXVnNv7G/s-l1200.jpg'],
+ ['주거','🏠','https://r2.chiikawa-wallpaper.com/wallpaper/mobile/20260916/a02c397dff4083083d189f3a895b2191.jpg'],
+ ['기타','🎀','https://www.chiikawa.app/wp-content/uploads/2024/08/christmas-2021-chi.jpeg']
+];
+const KEY='chiikawa-xmas-budget-v2',PHOTO_KEY='chiikawa-xmas-photos-v2';
+const fmt=n=>'₩'+Number(n||0).toLocaleString('ko-KR'),today=()=>new Date().toISOString().slice(0,10);
+let data=JSON.parse(localStorage.getItem(KEY)||'null');
+if(!data){data=[
+{id:1,title:'크리스마스 케이크',amount:28000,date:'2026-12-15',category:'식비',kind:'expense',memo:'친구와 나눠 먹기'},
+{id:2,title:'카페 라떼',amount:5500,date:'2026-12-14',category:'카페',kind:'expense',memo:''},
+{id:3,title:'온라인 쇼핑',amount:32000,date:'2026-12-12',category:'쇼핑',kind:'expense',memo:'선물 준비'},
+{id:4,title:'카드 청구 할인',amount:3000,date:'2026-12-12',category:'기타',kind:'saving',memo:'카드 할인'},
+{id:5,title:'포인트 적립',amount:1200,date:'2026-12-10',category:'쇼핑',kind:'saving',memo:'멤버십 포인트'}];saveData()}
+let photos=JSON.parse(localStorage.getItem(PHOTO_KEY)||'{}');
+function saveData(){localStorage.setItem(KEY,JSON.stringify(data))}
+function savePhotos(){try{localStorage.setItem(PHOTO_KEY,JSON.stringify(photos))}catch(e){alert('사진 용량이 커서 저장하지 못했어요. 더 작은 사진으로 다시 시도해 주세요.')}}
+let month=new Date(2026,11,1),page='expense',filterCat=null,editId=null,pendingPhoto='category:식비';
+const $=id=>document.getElementById(id),monthKey=()=>`${month.getFullYear()}-${String(month.getMonth()+1).padStart(2,'0')}`,monthRows=k=>data.filter(x=>x.date.startsWith(monthKey())&&x.kind===k);
+function imageFor(cat){return photos['category:'+cat]||CATS.find(c=>c[0]===cat)?.[2]}
+function setHeroPhoto(){let url=photos.hero||'https://r2.chiikawa-wallpaper.com/wallpaper/mobile/20260916/a02c397dff4083083d189f3a895b2191.jpg';$('hero').style.backgroundImage=`linear-gradient(180deg,#173d30aa,#9a2639bb),url("${url}")`}
+function render(){
+ $('monthLabel').textContent=`${month.getFullYear()}.${String(month.getMonth()+1).padStart(2,'0')}`;
+ let ex=monthRows('expense'),sv=monthRows('saving'),spent=ex.reduce((a,b)=>a+b.amount,0),saved=sv.reduce((a,b)=>a+b.amount,0),by={};ex.forEach(x=>by[x.category]=(by[x.category]||0)+x.amount);let top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+ $('mainTotal').textContent=fmt(page==='expense'?spent:saved);$('mainTotal').style.color=page==='expense'?'var(--red)':'var(--green)';$('savedTotal').textContent=fmt(saved);$('netTotal').textContent=fmt(Math.max(0,spent-saved));$('topCategory').textContent=top?`${top[0]} · ${fmt(top[1])}`:'-';$('countLabel').textContent=`${ex.length}건 기록`;$('averageTotal').textContent=fmt(ex.length?Math.round(spent/ex.length):0);$('savingTotal').textContent=fmt(saved);$('savingCount').textContent=`${sv.length}건`;
+ $('categories').innerHTML=CATS.map(([name,emoji])=>{let rows=ex.filter(x=>x.category===name),sum=rows.reduce((a,b)=>a+b.amount,0),pct=spent?sum/spent*100:0,last=[...rows].sort((a,b)=>b.date.localeCompare(a.date))[0],url=imageFor(name);return `<div class="cat ${filterCat===name?'selected':''}" data-card="${name}"><div class="cover"><img src="${url}" alt="${name} 치이카와 이미지" data-imgcat="${name}"><span class="coverTitle">${emoji} ${name}</span><button class="photoBtn" data-photo="${name}">사진 바꾸기</button></div><div class="catbody"><div class="catmoney">${fmt(sum)}</div><div class="catmeta">${rows.length}건 · ${Math.round(pct)}%</div><div class="bar"><i style="width:${pct}%"></i></div><div class="catlast">${last?esc(last.title):'아직 기록이 없어요'}</div></div></div>`}).join('');
+ document.querySelectorAll('[data-card]').forEach(el=>el.onclick=e=>{if(e.target.closest('[data-photo]'))return;let c=el.dataset.card;filterCat=filterCat===c?null:c;render()});
+ document.querySelectorAll('[data-photo]').forEach(b=>b.onclick=e=>{e.stopPropagation();pendingPhoto='category:'+b.dataset.photo;$('photoInput').click()});
+ document.querySelectorAll('[data-imgcat]').forEach(img=>img.onerror=()=>{img.style.display='none';let cover=img.parentElement;if(!cover.querySelector('.imgFail')){let fail=document.createElement('div');fail.className='imgFail';fail.style.cssText='position:absolute;inset:0;display:grid;place-items:center;color:#9b8374;font-size:11px;background:linear-gradient(135deg,#f9e8df,#e9f2e9)';fail.textContent='사진을 불러오지 못했어요';cover.appendChild(fail)}});
+ let q=$('search').value.trim().toLowerCase(),shown=ex.filter(x=>(!filterCat||x.category===filterCat)&&(!q||(x.title+' '+x.memo+' '+x.category).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
+ $('listTitle').textContent=filterCat?`${filterCat} 내역`:'전체 지출 내역';$('listCount').textContent=`${shown.length}건`;$('expenseList').innerHTML=shown.length?shown.map(rowHTML).join(''):'<div class="empty">아직 지출 내역이 없어요 🎄<br>＋ 기록을 눌러 추가해 보세요.</div>';
+ $('savingList').innerHTML=sv.length?[...sv].sort((a,b)=>b.date.localeCompare(a.date)).map(rowHTML).join(''):'<div class="empty">아직 절약 기록이 없어요 🎁</div>';
+ document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEdit(Number(b.dataset.edit)));
+}
+function rowHTML(x){let c=CATS.find(c=>c[0]===x.category);return `<div class="listrow"><div class="dot">${c?c[1]:'🎀'}</div><div class="rowinfo"><b>${esc(x.title)}</b><small>${x.date} · ${x.category}${x.memo?' · '+esc(x.memo):''}</small></div><div class="rowmoney">${x.kind==='saving'?'+':''}${fmt(x.amount)}${x.kind==='saving'?'<small>절약</small>':''}</div><div class="rowactions"><button data-edit="${x.id}">수정</button></div></div>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function switchPage(p){page=p;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('expensePage').hidden=p!=='expense';$('savingPage').hidden=p!=='saving';$('summaryTitle').textContent=p==='expense'?'이번 달 지출':'이번 달 절약';render()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>switchPage(b.dataset.page));
+$('prev').onclick=()=>{month.setMonth(month.getMonth()-1);filterCat=null;render()};$('next').onclick=()=>{month.setMonth(month.getMonth()+1);filterCat=null;render()};
+$('clearFilter').onclick=()=>{filterCat=null;$('search').value='';render()};$('search').oninput=render;
+function openModal(){editId=null;$('modalTitle').textContent='기록 추가';$('entryForm').reset();$('fDate').value=today();$('fKind').value=page;$('deleteEntry').hidden=true;$('modalBack').classList.add('show')}
+function openEdit(id){let x=data.find(a=>a.id===id);if(!x)return;editId=id;$('modalTitle').textContent='기록 수정';$('fTitle').value=x.title;$('fAmount').value=x.amount;$('fDate').value=x.date;$('fCategory').value=x.category;$('fKind').value=x.kind;$('fMemo').value=x.memo||'';$('deleteEntry').hidden=false;$('modalBack').classList.add('show')}
+function closeModal(){$('modalBack').classList.remove('show')}
+$('addBtn').onclick=openModal;$('closeModal').onclick=closeModal;$('modalBack').onclick=e=>{if(e.target===$('modalBack'))closeModal()};
+$('fCategory').innerHTML=CATS.map(c=>`<option>${c[0]}</option>`).join('');
+$('entryForm').onsubmit=e=>{e.preventDefault();let item={id:editId||Date.now(),title:$('fTitle').value.trim(),amount:Number($('fAmount').value),date:$('fDate').value,category:$('fCategory').value,kind:$('fKind').value,memo:$('fMemo').value.trim()};if(editId)data=data.map(x=>x.id===editId?item:x);else data.push(item);saveData();closeModal();render()};
+$('deleteEntry').onclick=()=>{if(editId&&confirm('이 기록을 삭제할까요?')){data=data.filter(x=>x.id!==editId);saveData();closeModal();render()}};
+$('heroPhoto').onclick=()=>{pendingPhoto='hero';$('photoInput').click()};
+$('photoInput').onchange=e=>{let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=ev=>{let im=new Image();im.onload=()=>{let canvas=document.createElement('canvas'),max=1000,scale=Math.min(1,max/Math.max(im.width,im.height));canvas.width=Math.round(im.width*scale);canvas.height=Math.round(im.height*scale);canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);photos[pendingPhoto]=canvas.toDataURL('image/jpeg',.78);savePhotos();if(pendingPhoto==='hero')setHeroPhoto();render();alert('사진을 적용했어요!')};im.src=ev.target.result};reader.readAsDataURL(file);e.target.value=''};
+let startX=0;document.querySelector('.app').addEventListener('touchstart',e=>startX=e.changedTouches[0].screenX,{passive:true});document.querySelector('.app').addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>85)switchPage(dx<0?'saving':'expense')},{passive:true});
+for(let i=0;i<36;i++){let f=document.createElement('i');f.className='flake';f.textContent=i%3?'❄':'✧';f.style.left=(Math.random()*100)+'%';f.style.animationDuration=(7+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*15)+'s';f.style.fontSize=(8+Math.random()*9)+'px';$('snow').appendChild(f)}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+setHeroPhoto();render();
+</script></body></html>
